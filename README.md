@@ -43,13 +43,13 @@ Built to simulate a real-world QA automation setup used in production teams:
 
 ## Frameworks
 
-| Framework | Stack | What it demonstrates | Docs | Sample Allure report |
+| Framework | Stack | What it demonstrates | Docs | Allure report |
 | --- | --- | --- | --- | --- |
-| Playwright | TypeScript | modern web E2E + API testing, retry artifacts | [playwright-typescript/README.md](playwright/README.md) | [Allure](docs/reports/playwright/index.html) |
-| Selenium | Python | Python-based browser automation | [selenium-python/README.md](python/README.md) | [Allure](docs/reports/python/index.html) |
-| Selenium | Java | UI + API framework design, reporting, CI/CD | [selenium-java/README.md](selenium/README.md) | [Allure](docs/reports/selenium/index.html) |
+| Playwright | TypeScript | modern web E2E + API testing, retry artifacts | [playwright-typescript/README.md](playwright/README.md) | [Allure](https://rumatto.github.io/qa-automation-showcase/reports/playwright/) |
+| Selenium | Python | Python-based browser automation | [selenium-python/README.md](python/README.md) | [Allure](https://rumatto.github.io/qa-automation-showcase/reports/python/) |
+| Selenium | Java | UI + API framework design, reporting, CI/CD | [selenium-java/README.md](selenium/README.md) | [Allure](https://rumatto.github.io/qa-automation-showcase/reports/selenium/) |
 
-[Framework overview](https://rumatto.github.io/qa-automation-showcase/) · [Docker test report](docs/report.html) · [Main CI workflow](.github/workflows/check.yml)
+[Framework overview](https://rumatto.github.io/qa-automation-showcase/) · [Docker test report](https://rumatto.github.io/qa-automation-showcase/report.html) · [Main CI workflow](.github/workflows/check.yml)
 
 ## How to run
 
@@ -78,8 +78,9 @@ push and pull request, and is also available under **Run workflow**. Each projec
 individual workflow can be started manually. [GitHub Actions runs](https://github.com/rumatto/qa-automation-showcase/actions/workflows/check.yml)
 
 Docker writes run output to `artifacts/`. CI uploads a separate Allure HTML
-report and raw results for each project. The reports linked above are snapshots
-from the verified Docker run.
+report and raw results for each project. When all three jobs pass on `main`,
+CI publishes the overview, Docker summary, and all three Allure reports from
+that run to the root of the `gh-pages` branch.
 
 | Suite | Report | Results |
 | --- | --- | --- |

@@ -1,6 +1,10 @@
 name: QA Automation Showcase
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches-ignore: [gh-pages]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,3 +18,59 @@ jobs:
 
   selenium:
     uses: ./.github/workflows/selenium-java.yml
+
+  publish:
+    name: Publish reports to gh-pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [playwright, python, selenium]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-reports-playwright
+          path: artifacts/playwright
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-reports-python
+          path: artifacts/selenium-python
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-reports-selenium
+          path: artifacts/selenium-java
+
+      - name: Assemble the site
+        run: tools/build_pages.sh "$RUNNER_TEMP/showcase-site"
+
+      - name: Update gh-pages and request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main_sha=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$main_sha" != "$GITHUB_SHA" ]; then
+            echo "This run is no longer the tip of main."
+            exit 0
+          fi
+
+          branch_dir="$RUNNER_TEMP/gh-pages"
+          git fetch --no-tags origin refs/heads/gh-pages
+          git worktree add --detach "$branch_dir" FETCH_HEAD
+          git -C "$branch_dir" rm -r -q .
+          cp -R "$RUNNER_TEMP/showcase-site/." "$branch_dir/"
+          git -C "$branch_dir" add -A
+          if ! git -C "$branch_dir" diff --cached --quiet; then
+            git -C "$branch_dir"               -c "user.name=github-actions[bot]"               -c "user.email=41898282+github-actions[bot]@users.noreply.github.com"               commit -m "Publish showcase reports from $GITHUB_SHA (run $GITHUB_RUN_ID)"
+            branch_sha=$(git -C "$branch_dir" rev-parse HEAD)
+            git push origin "${branch_sha}:refs/heads/gh-pages"
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status

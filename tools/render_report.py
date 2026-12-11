@@ -1,5 +1,6 @@
 """Render test names, outcomes and durations from local JUnit reports."""
 
+import argparse
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -20,7 +21,7 @@ def read_cases(suite, paths):
             yield suite, case.attrib["name"], result, float(case.attrib.get("time", "0"))
 
 
-def main():
+def main(output):
     cases = [
         *read_cases("Playwright", [Path("artifacts/playwright/test-results/junit-results.xml")]),
         *read_cases("Python", [Path("artifacts/selenium-python/test-results/junit-results.xml")]),
@@ -37,8 +38,8 @@ def main():
         for suite, name, result, duration in cases
     )
     date = datetime.now(timezone.utc).date().isoformat()
-    Path("docs").mkdir(exist_ok=True)
-    Path("docs/report.html").write_text(
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
         f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -81,4 +82,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, nargs="?", default=Path("docs/report.html"))
+    main(parser.parse_args().output)
