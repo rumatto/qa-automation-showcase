@@ -22,14 +22,38 @@ services:
     volumes:
       - ./artifacts/browser:/suite/results
 
-  rest-assured:
+  selenium-browser:
+    image: selenium/standalone-chromium:4.54.0-20261124
+    shm_size: 2gb
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "127.0.0.1", "--port", "4444"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  selenium:
     build:
       context: .
-      target: rest-assured
+      target: selenium
+    depends_on:
+      fixture:
+        condition: service_healthy
+      selenium-browser:
+        condition: service_healthy
+    environment:
+      FIXTURE_URL: http://fixture:8080
+      SELENIUM_URL: http://selenium-browser:4444
+    volumes:
+      - ./artifacts/selenium:/suite/target/surefire-reports
+
+  python:
+    build:
+      context: .
+      target: python
     depends_on:
       fixture:
         condition: service_healthy
     environment:
       FIXTURE_URL: http://fixture:8080
     volumes:
-      - ./artifacts/api:/suite/target/surefire-reports
+      - ./artifacts/python:/suite/results

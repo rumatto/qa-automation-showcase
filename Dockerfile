@@ -12,9 +12,17 @@ COPY playwright/playwright.config.ts ./
 COPY playwright/tests/ ./tests/
 CMD ["npm", "test"]
 
-FROM maven:3.9.11-eclipse-temurin-17 AS rest-assured
+FROM maven:3.9.11-eclipse-temurin-17 AS selenium
 WORKDIR /suite
-COPY rest-assured/pom.xml ./
-COPY rest-assured/src/ ./src/
+COPY selenium/pom.xml ./
+COPY selenium/src/ ./src/
 RUN mvn -B -ntp -DskipTests test
 CMD ["mvn", "-B", "-ntp", "test"]
+
+FROM python:3.12-slim-bookworm AS python
+ENV PYTHONDONTWRITEBYTECODE=1
+WORKDIR /suite
+COPY python/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY python/tests/ ./tests/
+CMD ["python", "-m", "pytest", "-q", "--junitxml=results/junit.xml"]

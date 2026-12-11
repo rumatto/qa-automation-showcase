@@ -23,10 +23,11 @@ def read_cases(suite, paths):
 def main():
     cases = [
         *read_cases("Playwright", [Path("artifacts/browser/junit.xml")]),
-        *read_cases("REST Assured", sorted(Path("artifacts/api").glob("TEST-*.xml"))),
+        *read_cases("Python", [Path("artifacts/python/junit.xml")]),
+        *read_cases("Selenium", sorted(Path("artifacts/selenium").glob("TEST-*.xml"))),
     ]
-    if {case[0] for case in cases} != {"Playwright", "REST Assured"}:
-        raise ValueError("Both suites must record at least one test")
+    if {case[0] for case in cases} != {"Python", "Selenium", "Playwright"}:
+        raise ValueError("All three suites must record at least one test")
     passed = sum(result == "Passed" for _, _, result, _ in cases)
     failed = sum(result == "Failed" for _, _, result, _ in cases)
     skipped = len(cases) - passed - failed

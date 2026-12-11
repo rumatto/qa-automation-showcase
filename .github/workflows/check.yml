@@ -6,23 +6,26 @@ permissions:
   contents: read
 
 jobs:
-  compose:
+  test:
+    name: ${{ matrix.project }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [python, selenium, playwright]
+    env:
+      PROJECT: ${{ matrix.project }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: docker compose build
-      - id: fixture
-        run: docker compose up -d --wait fixture
-      - run: docker compose run --rm playwright
-      - run: docker compose run --rm rest-assured
-        if: ${{ !cancelled() && steps.fixture.outcome == 'success' }}
+      - run: docker compose build fixture "$PROJECT"
+      - run: docker compose run --rm "$PROJECT"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: test-reports
+          name: test-reports-${{ matrix.project }}
           path: artifacts/
       - run: docker compose down
         if: always()
