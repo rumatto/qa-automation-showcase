@@ -47,6 +47,7 @@ services:
       test-api:
         condition: service_healthy
     environment:
+      ALLURE_NO_ANALYTICS: "true"
       BASE_URL: http://test-app/selenium-java/app.html
       API_BASE_URL: http://test-api:8080
     shm_size: 2gb

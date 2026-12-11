@@ -1,0 +1,63 @@
+name: Docker test runner
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        required: true
+        type: string
+      artifacts:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROJECT: ${{ inputs.project }}
+      ARTIFACTS: ${{ inputs.artifacts }}
+      ALLURE_NO_ANALYTICS: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build runner and fixtures
+        run: docker compose build --with-dependencies "$PROJECT"
+
+      - name: Run tests
+        id: tests
+        run: docker compose run --rm "$PROJECT"
+
+      - name: Generate Allure report
+        if: ${{ !cancelled() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure') }}
+        run: |
+          results="$ARTIFACTS/allure-results"
+          if [[ -d "$results" ]] && compgen -G "$results/*-result.json" > /dev/null; then
+            npx --yes allure-commandline@2.38.1 generate --single-file --clean \
+              -o "$ARTIFACTS/allure-report" "$results"
+          fi
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-${{ inputs.project }}
+          path: ${{ inputs.artifacts }}/
+
+      - name: Stop fixture services
+        if: always()
+        run: docker compose down

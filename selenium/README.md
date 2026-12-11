@@ -93,7 +93,8 @@ selenium/
 
 ## Demo and Reports
 
-- Public test summary: <https://rumatto.github.io/qa-automation-showcase/report.html>
+- Public Docker summary: <https://rumatto.github.io/qa-automation-showcase/report.html>
+- [Individual Allure report](https://rumatto.github.io/qa-automation-showcase/reports/selenium/)
 
 Current local run result:
 
@@ -128,7 +129,7 @@ docker compose down
 
 Compose starts the bundled fixtures and routes the suite to them on its
 internal network. Hosted runs retain this project's results in the
-`test-reports-selenium` artifact. [CI workflow](../.github/workflows/check.yml)
+`test-reports-selenium` artifact. [CI workflow](../.github/workflows/selenium-java.yml)
 
 ## How to run
 
@@ -167,7 +168,7 @@ Generate and open Allure reports:
 
 ## CI/CD
 
-The [GitHub Actions workflow](../.github/workflows/check.yml) runs the Java
+The [GitHub Actions workflow](../.github/workflows/selenium-java.yml) runs the Java
 suite in Docker alongside separate Python and Playwright jobs. It uploads
 JUnit, Gradle HTML, and Allure reports as run artifacts.
 

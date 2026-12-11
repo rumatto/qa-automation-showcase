@@ -1,0 +1,13 @@
+name: Playwright (TypeScript)
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    uses: ./.github/workflows/docker-allure.yml
+    with:
+      project: playwright
+      artifacts: artifacts/playwright

@@ -43,13 +43,13 @@ Built to simulate a real-world QA automation setup used in production teams:
 
 ## Frameworks
 
-| Framework | Stack | What it demonstrates | Docs |
-| --- | --- | --- | --- |
-| Playwright | TypeScript | modern web E2E + API testing, retry artifacts | [playwright-typescript/README.md](playwright/README.md) |
-| Selenium | Python | Python-based browser automation | [selenium-python/README.md](python/README.md) |
-| Selenium | Java | UI + API framework design, reporting, CI/CD | [selenium-java/README.md](selenium/README.md) |
+| Framework | Stack | What it demonstrates | Docs | Sample Allure report |
+| --- | --- | --- | --- | --- |
+| Playwright | TypeScript | modern web E2E + API testing, retry artifacts | [playwright-typescript/README.md](playwright/README.md) | [Allure](docs/reports/playwright/index.html) |
+| Selenium | Python | Python-based browser automation | [selenium-python/README.md](python/README.md) | [Allure](docs/reports/python/index.html) |
+| Selenium | Java | UI + API framework design, reporting, CI/CD | [selenium-java/README.md](selenium/README.md) | [Allure](docs/reports/selenium/index.html) |
 
-[Framework overview](https://rumatto.github.io/qa-automation-showcase/) · [Docker test report](docs/report.html) · [CI workflow](.github/workflows/check.yml)
+[Framework overview](https://rumatto.github.io/qa-automation-showcase/) · [Docker test report](docs/report.html) · [GitHub Actions](https://github.com/rumatto/qa-automation-showcase/actions)
 
 ## How to run
 
@@ -73,8 +73,7 @@ Run the test commands individually to see each suite's exit status. The
 Playwright suite includes a retry demo that deliberately fails its first
 attempt and passes on retry.
 
-The report files are written to `artifacts/` and remain available after
-`docker compose down`.
+Docker writes run output to `artifacts/`. Each [CI workflow](https://github.com/rumatto/qa-automation-showcase/actions) uploads an Allure HTML report and raw results. The reports linked above are snapshots from the verified Docker run.
 
 | Suite | Report | Results |
 | --- | --- | --- |

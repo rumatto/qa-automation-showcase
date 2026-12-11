@@ -10,7 +10,8 @@ Small Selenium + Python example framework with:
 
 ## Report links
 
-- Public test summary: <https://rumatto.github.io/qa-automation-showcase/report.html>
+- Public Docker summary: <https://rumatto.github.io/qa-automation-showcase/report.html>
+- [Individual Allure report](https://rumatto.github.io/qa-automation-showcase/reports/python/)
 
 ## Docker Compose
 
@@ -24,7 +25,7 @@ docker compose down
 
 Compose starts the bundled fixtures and routes the suite to them on its
 internal network. Hosted runs retain this project's results in the
-`test-reports-python` artifact. [CI workflow](../.github/workflows/check.yml)
+`test-reports-python` artifact. [CI workflow](../.github/workflows/selenium-python.yml)
 
 ## Setup
 

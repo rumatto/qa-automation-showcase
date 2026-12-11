@@ -1,0 +1,13 @@
+name: Selenium (Python)
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    uses: ./.github/workflows/docker-allure.yml
+    with:
+      project: python
+      artifacts: artifacts/selenium-python
