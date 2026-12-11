@@ -10,9 +10,15 @@
   table { width: 100%; border-collapse: collapse; }
   th, td { text-align: left; padding: .65rem; border-bottom: 1px solid #cbd5e1; }
   thead { background: #edf2f7; }
+  nav { display: flex; gap: 1rem; flex-wrap: wrap; }
 </style>
 <main>
   <h1>QA Automation Showcase</h1>
+  <nav aria-label="Project documentation">
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md">Python</a>
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md">Selenium</a>
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md">Playwright</a>
+  </nav>
   <p>Docker test run · <time datetime="2026-12-11">2026-12-11</time> UTC</p>
   <p>6 tests · 6 passed · 0 failed · 0 skipped</p>
   <table>
@@ -20,12 +26,12 @@
     <thead><tr><th scope="col">Suite</th><th scope="col">Test</th>
       <th scope="col">Result</th><th scope="col">Duration</th></tr></thead>
     <tbody>
-<tr><td>Playwright</td><th scope='row'>shows the stock count after checking availability</th><td>Passed</td><td>3.412 s</td></tr>
-<tr><td>Python</td><th scope='row'>test_health_endpoint_reports_ready</th><td>Passed</td><td>0.128 s</td></tr>
-<tr><td>Python</td><th scope='row'>test_health_endpoint_rejects_post</th><td>Passed</td><td>0.005 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>returnsAnErrorForAnUnknownItem</th><td>Passed</td><td>3.287 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>returnsTheInventoryRecord</th><td>Passed</td><td>0.097 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>displaysStockAfterCheckingAvailability</th><td>Passed</td><td>6.894 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>shows the stock count after checking availability</th><td>Passed</td><td>0.562 s</td></tr>
+<tr><td>Python</td><th scope='row'>test_health_endpoint_reports_ready</th><td>Passed</td><td>0.078 s</td></tr>
+<tr><td>Python</td><th scope='row'>test_health_endpoint_rejects_post</th><td>Passed</td><td>0.004 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>returnsAnErrorForAnUnknownItem</th><td>Passed</td><td>2.752 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>returnsTheInventoryRecord</th><td>Passed</td><td>0.072 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>displaysStockAfterCheckingAvailability</th><td>Passed</td><td>3.666 s</td></tr>
     </tbody>
   </table>
 </main>

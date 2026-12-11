@@ -1,13 +1,13 @@
 # QA Automation Showcase
 
 Three test projects share a synthetic stationery inventory on the Docker Compose
-network.
+network. The tests were written for this showcase and exercise only that fixture.
 
 | Project | Stack | Coverage |
 | --- | --- | --- |
-| [Python](python/) | Python and pytest | Fixture readiness, JSON response, and HTTP method handling |
-| [Selenium](selenium/) | Java, Selenium WebDriver, JUnit, and REST Assured | Browser stock check and inventory API contract |
-| [Playwright](playwright/) | TypeScript and Playwright | Browser stock check through accessible roles |
+| [Python](python/README.md) | Python and pytest | Fixture readiness, JSON response, and HTTP method handling |
+| [Selenium](selenium/README.md) | Java, Selenium WebDriver, JUnit, and REST Assured | Browser stock check and inventory API contract |
+| [Playwright](playwright/README.md) | TypeScript and Playwright | Browser stock check through accessible roles |
 
 ## Docker quick start
 

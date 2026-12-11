@@ -51,9 +51,15 @@ def main():
   table {{ width: 100%; border-collapse: collapse; }}
   th, td {{ text-align: left; padding: .65rem; border-bottom: 1px solid #cbd5e1; }}
   thead {{ background: #edf2f7; }}
+  nav {{ display: flex; gap: 1rem; flex-wrap: wrap; }}
 </style>
 <main>
   <h1>QA Automation Showcase</h1>
+  <nav aria-label="Project documentation">
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md">Python</a>
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md">Selenium</a>
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md">Playwright</a>
+  </nav>
   <p>Docker test run · <time datetime="{date}">{date}</time> UTC</p>
   <p>{len(cases)} tests · {passed} passed · {failed} failed · {skipped} skipped</p>
   <table>
