@@ -80,7 +80,8 @@ individual workflow can be started manually. [GitHub Actions runs](https://githu
 Docker writes run output to `artifacts/`. CI uploads a separate Allure HTML
 report and raw results for each project. When all three jobs pass on `main`,
 CI publishes the overview, Docker summary, and all three Allure reports from
-that run to the root of the `gh-pages` branch.
+that run to the root of the `gh-pages` branch. Each hosted Allure report
+carries forward that project's history from the previous published report.
 
 | Suite | Report | Results |
 | --- | --- | --- |

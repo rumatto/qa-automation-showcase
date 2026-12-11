@@ -49,8 +49,14 @@ jobs:
           name: test-reports-selenium
           path: artifacts/selenium-java
 
-      - name: Assemble the site
-        run: tools/build_pages.sh "$RUNNER_TEMP/showcase-site"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
 
       - name: Update gh-pages and request a Pages build
         env:
@@ -65,11 +71,16 @@ jobs:
           branch_dir="$RUNNER_TEMP/gh-pages"
           git fetch --no-tags origin refs/heads/gh-pages
           git worktree add --detach "$branch_dir" FETCH_HEAD
-          git -C "$branch_dir" rm -r -q .
-          cp -R "$RUNNER_TEMP/showcase-site/." "$branch_dir/"
-          git -C "$branch_dir" add -A
-          if ! git -C "$branch_dir" diff --cached --quiet; then
-            git -C "$branch_dir"               -c "user.name=github-actions[bot]"               -c "user.email=41898282+github-actions[bot]@users.noreply.github.com"               commit -m "Publish showcase reports from $GITHUB_SHA (run $GITHUB_RUN_ID)"
+          message="Publish showcase reports from $GITHUB_SHA (run $GITHUB_RUN_ID)"
+          if [ "$(git -C "$branch_dir" log -1 --format=%s)" != "$message" ]; then
+            tools/build_pages.sh "$RUNNER_TEMP/showcase-site" "$branch_dir"
+            git -C "$branch_dir" rm -r -q .
+            cp -R "$RUNNER_TEMP/showcase-site/." "$branch_dir/"
+            git -C "$branch_dir" add -A
+            git -C "$branch_dir" \
+              -c "user.name=github-actions[bot]" \
+              -c "user.email=41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "$message"
             branch_sha=$(git -C "$branch_dir" rev-parse HEAD)
             git push origin "${branch_sha}:refs/heads/gh-pages"
           fi
