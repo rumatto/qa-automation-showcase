@@ -16,7 +16,7 @@ All scenarios run against bundled synthetic fixtures.
 If you are reviewing this as a hiring manager or recruiter, the strongest end-to-end example is the Java framework:
 
 - [Selenium Java framework README](selenium/README.md)
-- [Public test summary](https://rumatto.github.io/qa-automation-showcase/)
+- [Public test summary](https://rumatto.github.io/qa-automation-showcase/report.html)
 
 ## Featured Example
 
@@ -49,7 +49,7 @@ Built to simulate a real-world QA automation setup used in production teams:
 | Selenium | Python | Python-based browser automation | [selenium-python/README.md](python/README.md) |
 | Selenium | Java | UI + API framework design, reporting, CI/CD | [selenium-java/README.md](selenium/README.md) |
 
-[Public report](https://rumatto.github.io/qa-automation-showcase/) · [CI workflow](.github/workflows/check.yml) · [Framework overview](docs/frameworks.html)
+[Framework overview](https://rumatto.github.io/qa-automation-showcase/) · [Docker test report](docs/report.html) · [CI workflow](.github/workflows/check.yml)
 
 ## How to run
 

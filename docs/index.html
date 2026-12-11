@@ -1,56 +1,308 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QA Automation Showcase · Test report</title>
-<style>
-  body { font: 1rem/1.5 system-ui, sans-serif; color: #17212b; margin: 3rem auto;
-    max-width: 54rem; padding: 0 1rem; }
-  h1 { letter-spacing: -.03em; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: .65rem; border-bottom: 1px solid #cbd5e1; }
-  thead { background: #edf2f7; }
-  nav { display: flex; gap: 1rem; flex-wrap: wrap; }
-</style>
-<main>
-  <h1>QA Automation Showcase</h1>
-  <nav aria-label="Project documentation">
-    <a href="frameworks.html">Framework overview</a>
-    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md">Python</a>
-    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md">Selenium</a>
-    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md">Playwright</a>
-  </nav>
-  <p>Docker test run · <time datetime="2026-12-11">2026-12-11</time> UTC</p>
-  <p>22 tests · 22 passed · 0 failed · 0 skipped</p>
-  <p>The Playwright retry demo deliberately fails its first attempt and passes on retry.</p>
-  <table>
-    <caption>Demo portal test results</caption>
-    <thead><tr><th scope="col">Suite</th><th scope="col">Test</th>
-      <th scope="col">Result</th><th scope="col">Duration</th></tr></thead>
-    <tbody>
-<tr><td>Playwright</td><th scope='row'>API automation › fetch demo user profile</th><td>Passed</td><td>1.633 s</td></tr>
-<tr><td>Playwright</td><th scope='row'>API automation › submit contact payload successfully</th><td>Passed</td><td>1.011 s</td></tr>
-<tr><td>Playwright</td><th scope='row'>API automation › reject invalid contact payload</th><td>Passed</td><td>1.208 s</td></tr>
-<tr><td>Playwright</td><th scope='row'>Demo retry flow › fails once for artifacts and passes on rerun</th><td>Passed</td><td>3.701 s</td></tr>
-<tr><td>Playwright</td><th scope='row'>Form submission › submit form successfully</th><td>Passed</td><td>1.952 s</td></tr>
-<tr><td>Playwright</td><th scope='row'>Form submission › invalid form shows validation error</th><td>Passed</td><td>2.733 s</td></tr>
-<tr><td>Playwright</td><th scope='row'>Login › valid login</th><td>Passed</td><td>2.114 s</td></tr>
-<tr><td>Playwright</td><th scope='row'>Login › invalid login shows error</th><td>Passed</td><td>2.233 s</td></tr>
-<tr><td>Playwright</td><th scope='row'>Navigation and assertions › navigate between sections</th><td>Passed</td><td>2.587 s</td></tr>
-<tr><td>Python</td><th scope='row'>test_submit_form_successfully</th><td>Passed</td><td>9.831 s</td></tr>
-<tr><td>Python</td><th scope='row'>test_invalid_form_shows_validation_error</th><td>Passed</td><td>5.463 s</td></tr>
-<tr><td>Python</td><th scope='row'>test_valid_login</th><td>Passed</td><td>6.180 s</td></tr>
-<tr><td>Python</td><th scope='row'>test_invalid_login_shows_error</th><td>Passed</td><td>11.192 s</td></tr>
-<tr><td>Python</td><th scope='row'>test_navigate_between_sections</th><td>Passed</td><td>22.184 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>invalidFormShowsValidationError()</th><td>Passed</td><td>11.650 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>submitFormSuccessfully()</th><td>Passed</td><td>7.478 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>invalidLoginShowsError()</th><td>Passed</td><td>2.653 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>validLogin()</th><td>Passed</td><td>3.252 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>navigateBetweenSections()</th><td>Passed</td><td>3.069 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>rejectInvalidMessagePayload()</th><td>Passed</td><td>8.390 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>submitMessageSuccessfully()</th><td>Passed</td><td>0.246 s</td></tr>
-<tr><td>Selenium</td><th scope='row'>fetchDemoUserProfile()</th><td>Passed</td><td>0.345 s</td></tr>
-    </tbody>
-  </table>
-</main>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QA Automation Frameworks · Selenium, Playwright, Docker and API Testing</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0d1117;
+            --panel: #161b22;
+            --panel-hover: #1f2630;
+            --border: #30363d;
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-soft: #79c0ff;
+            --button: #21262d;
+            --button-hover: #30363d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 24px;
+        }
+
+        h1 { color: var(--accent); margin-bottom: 10px; }
+        h2 { color: var(--accent-soft); }
+
+        .container { max-width: 1040px; margin: auto; }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 760px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        .hero-links {
+            margin-top: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        .card:hover {
+            background: var(--panel-hover);
+            transform: translateY(-2px);
+        }
+
+        .links a {
+            display: inline-block;
+            margin: 8px 10px 0 0;
+            padding: 8px 12px;
+            background: var(--button);
+            border-radius: 6px;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            background: var(--button-hover);
+        }
+
+        ul {
+            color: var(--muted);
+            line-height: 1.6;
+            padding-left: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .stat {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 24px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .eyebrow {
+            color: var(--muted);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+        }
+
+        .muted {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="eyebrow">Automation Framework Portfolio</div>
+        <h1>QA Automation Frameworks</h1>
+        <p>
+            Production-style QA automation examples across Playwright, Selenium, Java,
+            Python, and TypeScript. The repo focuses on maintainable test design, API
+            coverage, CI execution, and failure artifacts that make debugging easier.
+        </p>
+
+        <div class="links hero-links">
+            <a href="report.html">Docker test report</a>
+            <a href="https://github.com/rumatto/qa-automation-showcase">GitHub Repo</a>
+            <a href="https://github.com/rumatto/qa-automation-showcase/actions">CI/CD Pipeline</a>
+            <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/README.md">Monorepo README</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <strong>3</strong>
+                <span>framework examples</span>
+            </div>
+            <div class="stat">
+                <strong>UI + API</strong>
+                <span>coverage patterns</span>
+            </div>
+            <div class="stat">
+                <strong>CI/CD</strong>
+                <span>published reports</span>
+            </div>
+            <div class="stat">
+                <strong>Artifacts</strong>
+                <span>screenshots, video, trace</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="card" style="margin-bottom: 24px;">
+        <h2>Tech Stack</h2>
+        <p class="muted">
+            Selenium • Playwright • RestAssured • JUnit 5 • Pytest • TypeScript • Java • Python • GitHub Actions • Allure
+        </p>
+    </div>
+
+    <!-- WHAT THIS SHOWS -->
+    <div class="card">
+        <h2>What This Project Demonstrates</h2>
+        <ul>
+            <li>UI automation across Selenium and Playwright</li>
+            <li>API coverage with RestAssured and Playwright request contexts</li>
+            <li>Page Object Model and reusable fixtures</li>
+            <li>CI execution with archived test reports</li>
+            <li>Failure diagnostics with screenshots, video, and trace artifacts</li>
+            <li>Environment-aware local and CI test execution</li>
+        </ul>
+    </div>
+
+    <!-- KEY OUTCOMES -->
+    <div class="card" style="margin-top: 24px;">
+        <h2>Key Outcomes</h2>
+        <ul>
+            <li>Automated UI and API checks across three independent stacks</li>
+            <li>Published a browsable test summary on GitHub Pages</li>
+            <li>Included a retry demo that fails once to generate video and screenshot artifacts</li>
+            <li>Kept framework structure readable for portfolio and interview review</li>
+        </ul>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="grid" style="margin-top: 24px;">
+
+        <div class="card">
+            <h2>Playwright (TypeScript)</h2>
+            <p>
+                Modern Playwright framework with Page Object Model, reusable fixtures,
+                API coverage, and integrated reporting. Includes a retry demo that
+                fails on the first attempt to produce screenshot, video, and retry trace artifacts.
+            </p>
+            <div class="links">
+                <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md">README</a>
+                <a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/check.yml">CI reports</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Selenium (Python)</h2>
+            <p>
+                Pytest-based Selenium framework with reusable fixtures,
+                failure screenshots, and a local demo app fallback for stable local execution.
+            </p>
+            <div class="links">
+                <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md">README</a>
+                <a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/check.yml">CI reports</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Selenium (Java + API)</h2>
+            <p>
+                Java framework combining Selenium UI tests and RestAssured API tests
+                with JUnit 5, Allure reporting, and clear suite separation for UI and API execution.
+            </p>
+            <div class="links">
+                <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md">README</a>
+                <a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/check.yml">CI reports</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="card" style="margin-top: 24px;">
+        <h2>How It Works</h2>
+        <p class="muted">
+            Each framework is isolated in its own folder and can run independently.
+            UI automation uses Selenium or Playwright, API coverage uses RestAssured or
+            Playwright request contexts, and GitHub Actions archives reports for each run.
+        </p>
+    </div>
+
+    <!-- RETRY FLOW -->
+    <div class="card" style="margin-top: 24px;">
+        <h2>Retry and Artifact Flow</h2>
+        <p class="muted">
+            The Playwright example includes a dedicated rerun test that intentionally fails once
+            and passes on retry. This makes the report show the exact artifacts engineers usually
+            need during triage: failure screenshot, retained video, and first-retry trace.
+        </p>
+        <p class="muted">
+            To find it, download the Playwright artifact from a CI run, open its HTML report, and select
+            <code>demo-rerun.spec.ts</code>. Find the
+            <code>Demo retry flow</code> suite, and open
+            <code>fails once for artifacts and passes on rerun</code>.
+        </p>
+        <p class="muted">
+            Review the failed attempt for its screenshot and video, and the successful retry for its trace.
+        </p>
+        <div class="links">
+            <a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/check.yml">Open CI reports</a>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="card" style="margin-top: 24px;">
+        <h2>Documentation Notes</h2>
+        <p class="muted">
+            The most complete implementation walkthrough lives in the Selenium Java README.
+            The Playwright README documents retry behavior and artifact retention, while the
+            Python example stays intentionally small and focused on fixture-driven Selenium basics.
+        </p>
+    </div>
+
+
+    <footer>
+        QA Automation Portfolio • Built with GitHub Pages
+    </footer>
+
+</div>
+
+</body>
 </html>

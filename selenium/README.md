@@ -93,7 +93,7 @@ selenium/
 
 ## Demo and Reports
 
-- Public test summary: <https://rumatto.github.io/qa-automation-showcase/>
+- Public test summary: <https://rumatto.github.io/qa-automation-showcase/report.html>
 
 Current local run result:
 

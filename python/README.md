@@ -10,7 +10,7 @@ Small Selenium + Python example framework with:
 
 ## Report links
 
-- Public test summary: <https://rumatto.github.io/qa-automation-showcase/>
+- Public test summary: <https://rumatto.github.io/qa-automation-showcase/report.html>
 
 ## Docker Compose
 

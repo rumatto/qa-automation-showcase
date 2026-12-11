@@ -38,7 +38,7 @@ def main():
     )
     date = datetime.now(timezone.utc).date().isoformat()
     Path("docs").mkdir(exist_ok=True)
-    Path("docs/index.html").write_text(
+    Path("docs/report.html").write_text(
         f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -56,7 +56,7 @@ def main():
 <main>
   <h1>QA Automation Showcase</h1>
   <nav aria-label="Project documentation">
-    <a href="frameworks.html">Framework overview</a>
+    <a href="index.html">Framework overview</a>
     <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md">Python</a>
     <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md">Selenium</a>
     <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md">Playwright</a>
