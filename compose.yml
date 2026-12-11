@@ -1,59 +1,70 @@
 services:
-  fixture:
+  test-app:
     build:
       context: .
-      target: fixture
+      dockerfile: demo-services/test-app/Dockerfile
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/playwright/app.html"]
       interval: 2s
       timeout: 3s
-      retries: 10
+      retries: 15
+
+  test-api:
+    build:
+      context: .
+      dockerfile: demo-services/test-api/Dockerfile
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/api/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
 
   playwright:
     build:
       context: .
-      target: playwright
+      dockerfile: playwright/Dockerfile
     depends_on:
-      fixture:
+      test-app:
+        condition: service_healthy
+      test-api:
         condition: service_healthy
     environment:
-      FIXTURE_URL: http://fixture:8080
-    shm_size: 1gb
-    volumes:
-      - ./artifacts/browser:/suite/results
-
-  selenium-browser:
-    image: selenium/standalone-chromium:4.54.0-20261124
+      BASE_URL: http://test-app/playwright/app.html
+      API_BASE_URL: http://test-api:8080
     shm_size: 2gb
-    healthcheck:
-      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "127.0.0.1", "--port", "4444"]
-      interval: 3s
-      timeout: 5s
-      retries: 20
+    volumes:
+      - ./artifacts/playwright/test-results:/workspace/playwright-typescript/test-results
+      - ./artifacts/playwright/playwright-report:/workspace/playwright-typescript/playwright-report
+      - ./artifacts/playwright/allure-results:/workspace/playwright-typescript/allure-results
 
   selenium:
     build:
       context: .
-      target: selenium
+      dockerfile: selenium/Dockerfile
     depends_on:
-      fixture:
+      test-app:
         condition: service_healthy
-      selenium-browser:
+      test-api:
         condition: service_healthy
     environment:
-      FIXTURE_URL: http://fixture:8080
-      SELENIUM_URL: http://selenium-browser:4444
+      BASE_URL: http://test-app/selenium-java/app.html
+      API_BASE_URL: http://test-api:8080
+    shm_size: 2gb
     volumes:
-      - ./artifacts/selenium:/suite/target/surefire-reports
+      - ./artifacts/selenium-java/test-results:/workspace/selenium-java/build/test-results
+      - ./artifacts/selenium-java/allure-results:/workspace/selenium-java/build/allure-results
+      - ./artifacts/selenium-java/reports:/workspace/selenium-java/build/reports
 
   python:
     build:
       context: .
-      target: python
+      dockerfile: python/Dockerfile
     depends_on:
-      fixture:
+      test-app:
         condition: service_healthy
     environment:
-      FIXTURE_URL: http://fixture:8080
+      BASE_URL: http://test-app/selenium-python/app.html
+    shm_size: 2gb
     volumes:
-      - ./artifacts/python:/suite/results
+      - ./artifacts/selenium-python/test-results:/app/test-results
+      - ./artifacts/selenium-python/allure-results:/app/allure-results

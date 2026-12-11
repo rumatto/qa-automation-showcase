@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: docker compose build fixture "$PROJECT"
+      - run: docker compose build --with-dependencies "$PROJECT"
       - run: docker compose run --rm "$PROJECT"
       - uses: actions/upload-artifact@v7
         if: always()

@@ -1,28 +1,61 @@
-# Python API checks
+# Selenium (Python)
 
-Python 3.12 and pytest exercise the HTTP interface of the shared synthetic
-inventory service. [Test source](tests/test_fixture_health.py)
+Small Selenium + Python example framework with:
 
-| Request | Expected response |
-| --- | --- |
-| `GET /health` | HTTP 200, JSON content type, and `{"status": "ready"}` |
-| `POST /health` | HTTP 405 and `{"code": "method_not_allowed"}` |
+- `pytest` as the runner
+- Page objects in `pages/`
+- Shared fixtures in `tests/conftest.py`
+- Failure screenshots in `test-results/`
+- A bundled demo app with optional `BASE_URL` override
 
-## Run with Docker
+## Report links
 
-From the repository root, with Docker Compose installed:
+- Public test summary: <https://rumatto.github.io/qa-automation-showcase/>
+
+## Docker Compose
+
+Run from the repository root:
 
 ```sh
-docker compose build fixture python
+docker compose build --with-dependencies python
 docker compose run --rm python
 docker compose down
 ```
 
-Compose starts the fixture on its internal network and sets `FIXTURE_URL`
-for the pytest runner. The expected result is **2 passed**.
+Compose starts the bundled fixtures and routes the suite to them on its
+internal network. Hosted runs retain this project's results in the
+`test-reports-python` artifact. [CI workflow](../.github/workflows/check.yml)
 
-## Reports
+## Setup
 
-The runner saves JUnit XML to `artifacts/python/junit.xml` at the repository
-root. GitHub Actions uploads it in **test-reports-python** under **Artifacts**
-on the workflow run. [Workflow](../.github/workflows/check.yml)
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Common commands
+
+```bash
+pytest
+pytest tests/test_login.py
+BASE_URL=http://127.0.0.1:3000/app.html pytest
+```
+
+## How it is organized
+
+- `tests/`: pytest suites for login, navigation, and form flows
+- `pages/`: page objects used by the tests
+- `tests/conftest.py`: shared driver lifecycle, page fixtures, and failure screenshots
+- `utils/test_app.py`: shared demo credentials
+- `utils/app_paths.py`: app URL resolution with local fallback
+
+## Environment behavior
+
+This project can run with no environment variables. If `BASE_URL` is not provided, it serves the bundled demo app from `tests/app.html` over localhost.
+
+If you want to point the suite at another app instance, set `BASE_URL` to the page entry URL before running `pytest`.
+
+## Reports and artifacts
+
+From Docker, JUnit XML is at `artifacts/selenium-python/test-results/junit-results.xml` and Allure inputs are under `artifacts/selenium-python/allure-results/`. After a failed run, pytest saves screenshots under `test-results/`.

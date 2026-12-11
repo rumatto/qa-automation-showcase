@@ -1,19 +1,24 @@
 import { defineConfig } from '@playwright/test';
+import { resolvedAppUrl } from './utils/appUrl';
 
 export default defineConfig({
   testDir: './tests',
-  forbidOnly: true,
-  workers: 1,
-  outputDir: 'results/test-results',
+  fullyParallel: false,
+  forbidOnly: !!process.env.CI,
+  timeout: 60_000,
+  retries: process.env.CI ? 1 : 0,
+  workers: process.env.CI ? 1 : 2,
   reporter: [
-    ['line'],
-    ['junit', { outputFile: 'results/junit.xml' }],
-    ['html', { outputFolder: 'results/playwright-report', open: 'never' }],
+    ['html', { open: 'never' }],
+    ['allure-playwright'],
+    ['junit', { outputFile: 'test-results/junit-results.xml' }]
   ],
   use: {
-    baseURL: process.env.FIXTURE_URL ?? 'http://127.0.0.1:8080',
-    browserName: 'chromium',
+    baseURL: resolvedAppUrl,
+    headless: true,
+    trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    trace: 'retain-on-failure',
+    video: 'retain-on-failure'
   },
+  globalSetup: './utils/globalSetup.ts'
 });

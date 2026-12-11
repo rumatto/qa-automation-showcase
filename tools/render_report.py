@@ -22,9 +22,9 @@ def read_cases(suite, paths):
 
 def main():
     cases = [
-        *read_cases("Playwright", [Path("artifacts/browser/junit.xml")]),
-        *read_cases("Python", [Path("artifacts/python/junit.xml")]),
-        *read_cases("Selenium", sorted(Path("artifacts/selenium").glob("TEST-*.xml"))),
+        *read_cases("Playwright", [Path("artifacts/playwright/test-results/junit-results.xml")]),
+        *read_cases("Python", [Path("artifacts/selenium-python/test-results/junit-results.xml")]),
+        *read_cases("Selenium", sorted(Path("artifacts/selenium-java/test-results/test").glob("TEST-*.xml"))),
     ]
     if {case[0] for case in cases} != {"Python", "Selenium", "Playwright"}:
         raise ValueError("All three suites must record at least one test")
@@ -62,8 +62,9 @@ def main():
   </nav>
   <p>Docker test run · <time datetime="{date}">{date}</time> UTC</p>
   <p>{len(cases)} tests · {passed} passed · {failed} failed · {skipped} skipped</p>
+  <p>The Playwright retry demo deliberately fails its first attempt and passes on retry.</p>
   <table>
-    <caption>Stationery inventory test results</caption>
+    <caption>Demo portal test results</caption>
     <thead><tr><th scope="col">Suite</th><th scope="col">Test</th>
       <th scope="col">Result</th><th scope="col">Duration</th></tr></thead>
     <tbody>
