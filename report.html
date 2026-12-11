@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Automation Showcase · Test report</title>
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #17212b; margin: 3rem auto;
+    max-width: 54rem; padding: 0 1rem; }
+  h1 { letter-spacing: -.03em; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .65rem; border-bottom: 1px solid #cbd5e1; }
+  thead { background: #edf2f7; }
+  nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+</style>
+<main>
+  <h1>QA Automation Showcase</h1>
+  <nav aria-label="Project documentation">
+    <a href="index.html">Framework overview</a>
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md">Python</a>
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md">Selenium</a>
+    <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md">Playwright</a>
+  </nav>
+  <p>Docker test run · <time datetime="2026-12-11">2026-12-11</time> UTC</p>
+  <p>22 tests · 22 passed · 0 failed · 0 skipped</p>
+  <p>The Playwright retry demo deliberately fails its first attempt and passes on retry.</p>
+  <table>
+    <caption>Demo portal test results</caption>
+    <thead><tr><th scope="col">Suite</th><th scope="col">Test</th>
+      <th scope="col">Result</th><th scope="col">Duration</th></tr></thead>
+    <tbody>
+<tr><td>Playwright</td><th scope='row'>API automation › fetch demo user profile</th><td>Passed</td><td>1.633 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>API automation › submit contact payload successfully</th><td>Passed</td><td>1.011 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>API automation › reject invalid contact payload</th><td>Passed</td><td>1.208 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>Demo retry flow › fails once for artifacts and passes on rerun</th><td>Passed</td><td>3.701 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>Form submission › submit form successfully</th><td>Passed</td><td>1.952 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>Form submission › invalid form shows validation error</th><td>Passed</td><td>2.733 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>Login › valid login</th><td>Passed</td><td>2.114 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>Login › invalid login shows error</th><td>Passed</td><td>2.233 s</td></tr>
+<tr><td>Playwright</td><th scope='row'>Navigation and assertions › navigate between sections</th><td>Passed</td><td>2.587 s</td></tr>
+<tr><td>Python</td><th scope='row'>test_submit_form_successfully</th><td>Passed</td><td>9.831 s</td></tr>
+<tr><td>Python</td><th scope='row'>test_invalid_form_shows_validation_error</th><td>Passed</td><td>5.463 s</td></tr>
+<tr><td>Python</td><th scope='row'>test_valid_login</th><td>Passed</td><td>6.180 s</td></tr>
+<tr><td>Python</td><th scope='row'>test_invalid_login_shows_error</th><td>Passed</td><td>11.192 s</td></tr>
+<tr><td>Python</td><th scope='row'>test_navigate_between_sections</th><td>Passed</td><td>22.184 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>invalidFormShowsValidationError()</th><td>Passed</td><td>11.650 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>submitFormSuccessfully()</th><td>Passed</td><td>7.478 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>invalidLoginShowsError()</th><td>Passed</td><td>2.653 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>validLogin()</th><td>Passed</td><td>3.252 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>navigateBetweenSections()</th><td>Passed</td><td>3.069 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>rejectInvalidMessagePayload()</th><td>Passed</td><td>8.390 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>submitMessageSuccessfully()</th><td>Passed</td><td>0.246 s</td></tr>
+<tr><td>Selenium</td><th scope='row'>fetchDemoUserProfile()</th><td>Passed</td><td>0.345 s</td></tr>
+    </tbody>
+  </table>
+</main>
+</html>
