@@ -1,311 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>QA Automation Frameworks · Selenium, Playwright, Docker and API Testing</title>
-
-    <style>
-        :root {
-            color-scheme: dark;
-            --bg: #0d1117;
-            --panel: #161b22;
-            --panel-hover: #1f2630;
-            --border: #30363d;
-            --text: #e6edf3;
-            --muted: #8b949e;
-            --accent: #58a6ff;
-            --accent-soft: #79c0ff;
-            --button: #21262d;
-            --button-hover: #30363d;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 40px 24px;
-        }
-
-        h1 { color: var(--accent); margin-bottom: 10px; }
-        h2 { color: var(--accent-soft); }
-
-        .container { max-width: 1040px; margin: auto; }
-
-        .hero {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .hero p {
-            color: var(--muted);
-            max-width: 760px;
-            margin: auto;
-            line-height: 1.6;
-        }
-
-        .hero-links {
-            margin-top: 16px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            align-items: stretch;
-        }
-
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 20px;
-            transition: 0.2s;
-            display: flex;
-            flex-direction: column;
-
-        }
-
-        .card:hover {
-            background: var(--panel-hover);
-            transform: translateY(-2px);
-        }
-
-        .links a {
-            display: inline-block;
-            margin: 8px 10px 0 0;
-            padding: 8px 12px;
-            background: var(--button);
-            border-radius: 6px;
-            color: var(--text);
-            text-decoration: none;
-        }
-
-        .links a:hover {
-            background: var(--button-hover);
-        }
-
-        ul {
-            color: var(--muted);
-            line-height: 1.6;
-            padding-left: 18px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .stat {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 16px;
-        }
-
-        .stat strong {
-            display: block;
-            font-size: 24px;
-            color: var(--text);
-            margin-bottom: 4px;
-        }
-
-        .stat span {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .eyebrow {
-            color: var(--muted);
-            text-transform: uppercase;
-            font-size: 12px;
-            letter-spacing: 0.08em;
-            margin-bottom: 10px;
-        }
-
-        .muted {
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            font-size: 12px;
-            color: var(--muted);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Three runnable QA automation frameworks with published Docker test results, CI workflows, and Allure reports.">
+<title>QA Automation Frameworks · Selenium, Playwright, Docker and API Testing</title>
+<style>:root{color-scheme:light;--paper:#f5f6f3;--card:#fff;--ink:#16251f;--muted:#495951;--line:#d6ded7;--green:#126249;--dark:#102620;--mint:#a9f3c4;--hero-text:#d1e6db;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-decoration-thickness:.08em;text-underline-offset:.22em}a:focus-visible,summary:focus-visible{outline:3px solid #d58000;outline-offset:4px}a:hover{text-decoration-thickness:.15em}.wrap{width:min(1120px,calc(100% - clamp(32px,8vw,112px)));margin-inline:auto}.top{background:var(--dark);color:#fff}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid #3b5b4d}.brand{font-weight:750;letter-spacing:-.015em}.bar nav,.links,.foot-links{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}.top a{color:var(--hero-text)}.bar a,.foot-links a{padding-block:5px}.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,66px);align-items:center;padding-block:clamp(36px,7vw,84px)}.overline,.label{font:700 .875rem/1.45 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--green);margin:0}.top .overline{color:var(--mint)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.35rem,5.7vw,5.1rem);line-height:1.02;letter-spacing:-.06em;margin-bottom:20px;max-width:10ch}h2{font-size:clamp(1.85rem,4vw,3rem);line-height:1.08;letter-spacing:-.05em;margin-bottom:12px}h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.03em;margin-bottom:7px}.hero .intro>p:not(.overline){color:var(--hero-text);max-width:49ch;font-size:clamp(1rem,2vw,1.2rem)}.hero .overline{margin-bottom:12px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border-radius:8px;background:var(--mint);color:#102620!important;font-weight:750;text-decoration:none}.button:hover{background:#c2fbd5}.run{padding:clamp(17px,3.6vw,32px);border:1px solid #527060;border-radius:16px;background:#18372d}.run p{margin-bottom:8px}.run strong{display:block;color:var(--mint);font-size:clamp(2.1rem,5vw,3.7rem);line-height:1;letter-spacing:-.06em;margin:8px 0 10px}.run .note{margin:13px 0 0;color:var(--hero-text);font-size:.9rem}.section{padding-top:clamp(34px,6vw,68px)}.section>.label{margin-bottom:9px}.sub{color:var(--muted);max-width:62ch;margin-bottom:23px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{display:flex;flex-direction:column;min-width:0;padding:clamp(17px,2.4vw,25px);background:var(--card);border:1px solid var(--line);border-radius:14px}.card .label{display:flex;justify-content:space-between;gap:8px;margin-bottom:18px}.card .stack{font-weight:700;margin-bottom:10px}.card .description{color:var(--muted);margin-bottom:19px}.card .links{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);gap:8px 14px}.card .links a{font-weight:680;padding-block:4px}.feature{border:1px solid var(--line);background:#e8f1e9;border-radius:14px;padding:clamp(20px,4vw,34px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:18px 34px}.feature .label{margin-bottom:10px}.feature p{color:var(--muted);margin-bottom:12px}.feature ol{margin:0 0 12px;padding-left:1.3rem}.feature li+li{margin-top:6px}code{font-family:var(--mono);overflow-wrap:anywhere;font-size:.88em}footer{border-top:1px solid var(--line);padding-block:20px;margin-top:clamp(34px,6vw,68px);display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;color:var(--muted)}.skip{position:absolute;top:8px;left:8px;padding:8px;background:#fff;color:var(--ink);transform:translateY(-150%);z-index:1}.skip:focus{transform:none}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.hero,.feature{grid-template-columns:minmax(0,1fr)}h1{max-width:13ch}}@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <!-- HERO -->
-    <div class="hero">
-        <div class="eyebrow">Automation Framework Portfolio</div>
-        <h1>QA Automation Frameworks</h1>
-        <p>
-            Production-style QA automation examples across Playwright, Selenium, Java,
-            Python, and TypeScript. The repo focuses on maintainable test design, API
-            coverage, CI execution, and failure artifacts that make debugging easier.
-        </p>
-
-        <div class="links hero-links">
-            <a href="report.html">Docker test report</a>
-            <a href="https://github.com/rumatto/qa-automation-showcase">GitHub Repo</a>
-            <a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/check.yml">CI/CD Pipeline</a>
-            <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/README.md">Monorepo README</a>
-        </div>
-
-        <div class="stats">
-            <div class="stat">
-                <strong>3</strong>
-                <span>framework examples</span>
-            </div>
-            <div class="stat">
-                <strong>UI + API</strong>
-                <span>coverage patterns</span>
-            </div>
-            <div class="stat">
-                <strong>CI/CD</strong>
-                <span>published reports</span>
-            </div>
-            <div class="stat">
-                <strong>Artifacts</strong>
-                <span>screenshots, video, trace</span>
-            </div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <span class="brand">QA Automation Showcase</span>
+    <nav aria-label="Primary"><a href="#frameworks">Frameworks</a><a href="#triage">Failure triage</a><a href="https://github.com/rumatto/qa-automation-showcase">Source on GitHub</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div class="intro">
+      <p class="overline">Roman Shevtsov · SDET portfolio</p>
+      <h1>QA automation frameworks</h1>
+      <p>Three runnable examples for browser and API testing. See what each stack covers, how it runs in CI, and what evidence it produces when a test fails.</p>
+      <div class="links"><a class="button" href="report.html">View Docker test report</a><a href="#frameworks">Explore frameworks</a></div>
     </div>
-
-    <!-- TECH STACK -->
-    <div class="card" style="margin-bottom: 24px;">
-        <h2>Tech Stack</h2>
-        <p class="muted">
-            Selenium • Playwright • RestAssured • JUnit 5 • Pytest • TypeScript • Java • Python • GitHub Actions • Allure
-        </p>
+    <aside class="run" aria-label="Published Docker run">
+      <p class="overline">Published Docker run</p>
+      <strong>22 / 22 passed</strong>
+      <p><time datetime="2026-12-11">Dec 11, 2026</time> · 0 failed · 0 skipped</p>
+      <p class="note">Includes one Playwright example designed to fail once and pass on retry.</p>
+    </aside>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="section" id="frameworks" aria-labelledby="frameworks-title">
+    <p class="label">Frameworks</p>
+    <h2 id="frameworks-title">Three independent examples</h2>
+    <p class="sub">Each framework runs on its own. Open its Allure report for results, its README for setup, or its workflow for CI configuration.</p>
+    <div class="grid">
+      <article class="card">
+        <p class="label"><span>Framework 01</span><span>UI + API</span></p>
+        <h3>Playwright</h3><p class="stack">TypeScript</p>
+        <p class="description">Page objects and reusable fixtures cover browser journeys and API requests. A deliberate retry demonstrates how to diagnose a failure.</p>
+        <div class="links"><a href="reports/playwright/index.html" aria-label="Playwright TypeScript Allure report">Allure report</a><a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md" aria-label="Playwright TypeScript README">README</a><a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/playwright-typescript.yml" aria-label="Playwright TypeScript CI workflow">CI workflow</a></div>
+      </article>
+      <article class="card">
+        <p class="label"><span>Framework 02</span><span>UI + API</span></p>
+        <h3>Selenium</h3><p class="stack">Java · REST Assured</p>
+        <p class="description">JUnit 5 separates Selenium browser checks from REST Assured API tests. Start here for the most complete implementation walkthrough.</p>
+        <div class="links"><a href="reports/selenium/index.html" aria-label="Selenium Java · REST Assured Allure report">Allure report</a><a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md" aria-label="Selenium Java · REST Assured README">README</a><a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/selenium-java.yml" aria-label="Selenium Java · REST Assured CI workflow">CI workflow</a></div>
+      </article>
+      <article class="card">
+        <p class="label"><span>Framework 03</span><span>UI</span></p>
+        <h3>Selenium</h3><p class="stack">Python · Pytest</p>
+        <p class="description">Reusable fixtures, failure screenshots, and a local demo app keep this example small and easy to run independently.</p>
+        <div class="links"><a href="reports/python/index.html" aria-label="Selenium Python · Pytest Allure report">Allure report</a><a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md" aria-label="Selenium Python · Pytest README">README</a><a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/selenium-python.yml" aria-label="Selenium Python · Pytest CI workflow">CI workflow</a></div>
+      </article>
     </div>
-
-    <!-- WHAT THIS SHOWS -->
-    <div class="card">
-        <h2>What This Project Demonstrates</h2>
-        <ul>
-            <li>UI automation across Selenium and Playwright</li>
-            <li>API coverage with RestAssured and Playwright request contexts</li>
-            <li>Page Object Model and reusable fixtures</li>
-            <li>CI execution with archived test reports</li>
-            <li>Failure diagnostics with screenshots, video, and trace artifacts</li>
-            <li>Environment-aware local and CI test execution</li>
-        </ul>
+  </section>
+  <section class="section" id="triage" aria-labelledby="triage-title">
+    <div class="feature">
+      <div><p class="label">Failure triage</p><h2 id="triage-title">What a retry leaves behind</h2><p>A green retry can hide a useful clue. This Playwright test fails on purpose so you can inspect both attempts.</p></div>
+      <div><ol><li>Open the Playwright Allure report and select <strong>Suites</strong>.</li><li>Find <code>demo-rerun.spec.ts</code> and open <strong>Demo retry flow</strong>.</li><li>Compare the screenshot and video from the failed attempt with the trace from the successful retry.</li></ol><a href="reports/playwright/index.html">Open Playwright Allure report</a></div>
     </div>
-
-    <!-- KEY OUTCOMES -->
-    <div class="card" style="margin-top: 24px;">
-        <h2>Key Outcomes</h2>
-        <ul>
-            <li>Automated UI and API checks across three independent stacks</li>
-            <li>Published a browsable test summary on GitHub Pages</li>
-            <li>Included a retry demo that fails once to generate video and screenshot artifacts</li>
-            <li>Kept framework structure readable for portfolio and interview review</li>
-        </ul>
-    </div>
-
-    <!-- PROJECTS -->
-    <div class="grid" style="margin-top: 24px;">
-
-        <div class="card">
-            <h2>Playwright (TypeScript)</h2>
-            <p>
-                Modern Playwright framework with Page Object Model, reusable fixtures,
-                API coverage, and integrated reporting. Includes a retry demo that
-                fails on the first attempt to produce screenshot, video, and retry trace artifacts.
-            </p>
-            <div class="links">
-                <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md">README</a>
-                <a href="reports/playwright/index.html">Allure report</a>
-                <a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/playwright-typescript.yml">Run workflow</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Selenium (Python)</h2>
-            <p>
-                Pytest-based Selenium framework with reusable fixtures,
-                failure screenshots, and a local demo app fallback for stable local execution.
-            </p>
-            <div class="links">
-                <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md">README</a>
-                <a href="reports/python/index.html">Allure report</a>
-                <a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/selenium-python.yml">Run workflow</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Selenium (Java + API)</h2>
-            <p>
-                Java framework combining Selenium UI tests and RestAssured API tests
-                with JUnit 5, Allure reporting, and clear suite separation for UI and API execution.
-            </p>
-            <div class="links">
-                <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md">README</a>
-                <a href="reports/selenium/index.html">Allure report</a>
-                <a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/selenium-java.yml">Run workflow</a>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- HOW IT WORKS -->
-    <div class="card" style="margin-top: 24px;">
-        <h2>How It Works</h2>
-        <p class="muted">
-            Each framework is isolated in its own folder and can run independently.
-            UI automation uses Selenium or Playwright, API coverage uses RestAssured or
-            Playwright request contexts, and GitHub Actions archives reports for each run.
-        </p>
-    </div>
-
-    <!-- RETRY FLOW -->
-    <div class="card" style="margin-top: 24px;">
-        <h2>Retry and Artifact Flow</h2>
-        <p class="muted">
-            The Playwright example includes a dedicated rerun test that intentionally fails once
-            and passes on retry. This makes the report show the exact artifacts engineers usually
-            need during triage: failure screenshot, retained video, and first-retry trace.
-        </p>
-        <p class="muted">
-            In the Playwright Allure report, open Suites and select
-            <code>demo-rerun.spec.ts</code>. Find the
-            <code>Demo retry flow</code> suite, and open
-            <code>fails once for artifacts and passes on rerun</code>.
-        </p>
-        <p class="muted">
-            Review the failed attempt for its screenshot and video, and the successful retry for its trace.
-        </p>
-        <div class="links">
-            <a href="reports/playwright/index.html">Open Playwright Allure report</a>
-        </div>
-    </div>
-
-    <!-- ABOUT -->
-    <div class="card" style="margin-top: 24px;">
-        <h2>Documentation Notes</h2>
-        <p class="muted">
-            The most complete implementation walkthrough lives in the Selenium Java README.
-            The Playwright README documents retry behavior and artifact retention, while the
-            Python example stays intentionally small and focused on fixture-driven Selenium basics.
-        </p>
-    </div>
-
-
-    <footer>
-        QA Automation Portfolio • Built with GitHub Pages
-    </footer>
-
-</div>
-
+  </section>
+  <footer><span>Roman Shevtsov · QA Automation Showcase</span><nav class="foot-links" aria-label="Repository documentation"><a href="https://github.com/rumatto/qa-automation-showcase/blob/main/README.md">Monorepo README</a><a href="https://github.com/rumatto/qa-automation-showcase/actions/workflows/check.yml">CI pipeline</a></nav></footer>
+</main>
 </body>
 </html>
