@@ -1,0 +1,35 @@
+services:
+  fixture:
+    build:
+      context: .
+      target: fixture
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  playwright:
+    build:
+      context: .
+      target: playwright
+    depends_on:
+      fixture:
+        condition: service_healthy
+    environment:
+      FIXTURE_URL: http://fixture:8080
+    shm_size: 1gb
+    volumes:
+      - ./artifacts/browser:/suite/results
+
+  rest-assured:
+    build:
+      context: .
+      target: rest-assured
+    depends_on:
+      fixture:
+        condition: service_healthy
+    environment:
+      FIXTURE_URL: http://fixture:8080
+    volumes:
+      - ./artifacts/api:/suite/target/surefire-reports
