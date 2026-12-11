@@ -25,7 +25,7 @@ docker compose down
 
 Compose starts the bundled fixtures and routes the suite to them on its
 internal network. Hosted runs retain this project's results in the
-`test-reports-python` artifact. [CI workflow](../.github/workflows/selenium-python.yml)
+`test-reports-python` artifact. [Individual workflow](../.github/workflows/selenium-python.yml)
 
 ## Setup
 

@@ -1,0 +1,16 @@
+name: QA Automation Showcase
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    uses: ./.github/workflows/playwright-typescript.yml
+
+  python:
+    uses: ./.github/workflows/selenium-python.yml
+
+  selenium:
+    uses: ./.github/workflows/selenium-java.yml

@@ -49,7 +49,7 @@ Built to simulate a real-world QA automation setup used in production teams:
 | Selenium | Python | Python-based browser automation | [selenium-python/README.md](python/README.md) | [Allure](docs/reports/python/index.html) |
 | Selenium | Java | UI + API framework design, reporting, CI/CD | [selenium-java/README.md](selenium/README.md) | [Allure](docs/reports/selenium/index.html) |
 
-[Framework overview](https://rumatto.github.io/qa-automation-showcase/) · [Docker test report](docs/report.html) · [GitHub Actions](https://github.com/rumatto/qa-automation-showcase/actions)
+[Framework overview](https://rumatto.github.io/qa-automation-showcase/) · [Docker test report](docs/report.html) · [Main CI workflow](.github/workflows/check.yml)
 
 ## How to run
 
@@ -73,7 +73,13 @@ Run the test commands individually to see each suite's exit status. The
 Playwright suite includes a retry demo that deliberately fails its first
 attempt and passes on retry.
 
-Docker writes run output to `artifacts/`. Each [CI workflow](https://github.com/rumatto/qa-automation-showcase/actions) uploads an Allure HTML report and raw results. The reports linked above are snapshots from the verified Docker run.
+The [main CI workflow](.github/workflows/check.yml) runs all three projects on
+push and pull request, and is also available under **Run workflow**. Each project's
+individual workflow can be started manually. [GitHub Actions runs](https://github.com/rumatto/qa-automation-showcase/actions/workflows/check.yml)
+
+Docker writes run output to `artifacts/`. CI uploads a separate Allure HTML
+report and raw results for each project. The reports linked above are snapshots
+from the verified Docker run.
 
 | Suite | Report | Results |
 | --- | --- | --- |

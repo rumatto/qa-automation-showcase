@@ -129,7 +129,7 @@ docker compose down
 
 Compose starts the bundled fixtures and routes the suite to them on its
 internal network. Hosted runs retain this project's results in the
-`test-reports-selenium` artifact. [CI workflow](../.github/workflows/selenium-java.yml)
+`test-reports-selenium` artifact. [Individual workflow](../.github/workflows/selenium-java.yml)
 
 ## How to run
 

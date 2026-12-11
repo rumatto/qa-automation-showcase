@@ -26,7 +26,7 @@ docker compose down
 
 Compose starts the bundled fixtures and routes the suite to them on its
 internal network. Hosted runs retain this project's results in the
-`test-reports-playwright` artifact. [CI workflow](../.github/workflows/playwright-typescript.yml)
+`test-reports-playwright` artifact. [Individual workflow](../.github/workflows/playwright-typescript.yml)
 
 ## Setup
 
