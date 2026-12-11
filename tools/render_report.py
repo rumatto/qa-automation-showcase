@@ -56,6 +56,7 @@ def main():
 <main>
   <h1>QA Automation Showcase</h1>
   <nav aria-label="Project documentation">
+    <a href="frameworks.html">Framework overview</a>
     <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/python/README.md">Python</a>
     <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/selenium/README.md">Selenium</a>
     <a href="https://github.com/rumatto/qa-automation-showcase/blob/main/playwright/README.md">Playwright</a>

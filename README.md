@@ -49,7 +49,7 @@ Built to simulate a real-world QA automation setup used in production teams:
 | Selenium | Python | Python-based browser automation | [selenium-python/README.md](python/README.md) |
 | Selenium | Java | UI + API framework design, reporting, CI/CD | [selenium-java/README.md](selenium/README.md) |
 
-[Public report](https://rumatto.github.io/qa-automation-showcase/) · [CI workflow](.github/workflows/check.yml)
+[Public report](https://rumatto.github.io/qa-automation-showcase/) · [CI workflow](.github/workflows/check.yml) · [Framework overview](docs/frameworks.html)
 
 ## How to run
 
